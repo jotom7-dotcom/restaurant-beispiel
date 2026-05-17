@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ristorante Bella Vista – Authentische Italienische Küche in Dortmund</title>
+  <meta name="description" content="Ristorante Bella Vista – Authentische italienische Küche im Herzen Dortmunds. Familie Rossi seit 1998. Hausgemachte Pasta, große Weinauswahl, Außenterrasse. Hansastraße 24, 44137 Dortmund." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:        #2c1810;
+      --brown2:       #3d2218;
+      --brown-dark:   #1a0e09;
+      --brown-deeper: #110a06;
+      --gold:         #d4a017;
+      --gold2:        #e8b520;
+      --gold-light:   #fdf5e0;
+      --cream:        #fdf9f4;
+      --white:        #ffffff;
+      --gray:         #7a6b5e;
+      --gray-light:   #f5ede4;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans:  'Inter', system-ui, sans-serif;
+
+      --section-pad: clamp(5rem, 10vw, 8rem);
+      --container: 1160px;
+      --radius: 6px;
+      --radius-lg: 16px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--brown-dark);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 90%;
+      max-width: var(--container);
+      margin-inline: auto;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .divider span {
+      display: block;
+      width: 3rem;
+      height: 1px;
+      background: var(--gold);
+    }
+    .divider-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── Section headings ── */
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--gray);
+      max-width: 52ch;
+      line-height: 1.75;
+    }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 100;
+      transition: background var(--transition), box-shadow var(--transition);
+      padding-block: 1.25rem;
+    }
+
+    #nav.scrolled {
+      background: rgba(26, 14, 9, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 32px rgba(26,14,9,0.4);
+      padding-block: 0.875rem;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo-icon {
+      color: var(--gold);
+      font-size: 1.1rem;
+      display: inline-block;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.75; transform: scale(0.9) rotate(5deg); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--brown-dark) !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      letter-spacing: 0.03em;
+      transition: background var(--transition), transform var(--transition) !important;
+      border: 1px solid rgba(212,160,23,0.4);
+    }
+
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold2) !important; transform: translateY(-1px); }
+
+    /* Burger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.25rem;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--brown-deeper);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    .nav-mobile a:hover { color: var(--gold); }
+
+    .nav-mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background: var(--brown-deeper);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 80%, rgba(212,160,23,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(44,24,16,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -15%;
+      right: -8%;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,0.07) 0%, rgba(44,24,16,0.04) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-block: 7rem 5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 44ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--brown-dark);
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(212,160,23,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(212,160,23,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+      padding: 0.875rem 0;
+    }
+
+    .btn-secondary:hover { color: var(--gold); }
+
+    .btn-secondary-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover .btn-secondary-arrow {
+      border-color: var(--gold);
+      transform: translateX(3px);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .hero-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212,160,23,0.1);
+      border: 1px solid rgba(212,160,23,0.25);
+      border-radius: 50px;
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .hero-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-hour-row:last-child { border-bottom: none; }
+
+    .hero-hour-day { color: rgba(255,255,255,0.5); }
+    .hero-hour-time { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+    .hero-card-phone {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold);
+      border-radius: 50px;
+      padding: 0.75rem 1.25rem;
+      color: var(--brown-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background var(--transition);
+    }
+
+    .hero-card-phone:hover { background: var(--gold2); }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.25;
+      animation: floatParticle 7s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { top: 12%; left: 6%; animation-delay: 0s; width: 5px; height: 5px; }
+    .particle:nth-child(2) { top: 70%; right: 9%; animation-delay: 2s; width: 8px; height: 8px; opacity: 0.15; }
+    .particle:nth-child(3) { bottom: 25%; left: 12%; animation-delay: 4s; width: 4px; height: 4px; opacity: 0.35; }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-16px) rotate(120deg); }
+      66% { transform: translateY(8px) rotate(240deg); }
+    }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    #about {
+      padding-block: var(--section-pad);
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-blob {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--gold-light) 0%, #f5e0b0 100%);
+      border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-blob-inner {
+      position: absolute;
+      inset: 12%;
+      background: linear-gradient(160deg, rgba(212,160,23,0.3) 0%, rgba(44,24,16,0.08) 100%);
+      border-radius: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-blob-icon {
+      font-size: 5rem;
+      opacity: 0.55;
+    }
+
+    .about-stat-badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.5rem;
+      box-shadow: 0 8px 40px rgba(26,14,9,0.12);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .about-stat-badge:nth-of-type(1) {
+      bottom: 8%;
+      right: -8%;
+    }
+
+    .about-stat-badge:nth-of-type(2) {
+      top: 8%;
+      left: -8%;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+    }
+
+    .about-content .section-title { color: var(--brown-dark); }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--gold-light);
+      border-radius: var(--radius);
+      border: 1px solid rgba(212,160,23,0.3);
+    }
+
+    .about-feature-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .about-feature-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brown-dark);
+      line-height: 1.4;
+    }
+
+    /* ══════════════════════════════════════
+       MENU / LEISTUNGEN
+    ══════════════════════════════════════ */
+    #menu {
+      padding-block: var(--section-pad);
+      background: var(--cream);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .menu-header .divider {
+      justify-content: center;
+    }
+
+    .menu-header .section-sub {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      border: 1px solid rgba(212,160,23,0.2);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brown), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(26,14,9,0.1);
+      border-color: rgba(212,160,23,0.45);
+    }
+
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-icon {
+      font-size: 2.25rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* Highlighted card */
+    .menu-card.featured {
+      background: linear-gradient(145deg, var(--brown) 0%, var(--brown-darker, #1a0e09) 100%);
+      border-color: rgba(212,160,23,0.25);
+    }
+
+    .menu-card.featured::before { transform: scaleX(1); }
+
+    .menu-card.featured .menu-name { color: var(--white); }
+    .menu-card.featured .menu-desc { color: rgba(255,255,255,0.6); }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(212,160,23,0.15);
+      border: 1px solid rgba(212,160,23,0.3);
+      border-radius: 50px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ══════════════════════════════════════
+       WHY US
+    ══════════════════════════════════════ */
+    #why {
+      padding-block: var(--section-pad);
+      background: linear-gradient(160deg, var(--brown) 0%, var(--brown-deeper) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #why::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 0% 100%, rgba(212,160,23,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 0%, rgba(44,24,16,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .why-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .why-header .section-title { color: var(--white); }
+    .why-header .section-sub { color: rgba(255,255,255,0.6); margin-inline: auto; text-align: center; }
+    .why-header .divider { justify-content: center; }
+    .why-header .divider span { background: var(--gold); }
+    .why-header .divider-label { color: var(--gold); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,160,23,0.12);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .why-card:hover {
+      background: rgba(212,160,23,0.06);
+      border-color: rgba(212,160,23,0.28);
+    }
+
+    .why-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .why-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .why-text {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════ */
+    #contact {
+      padding-block: var(--section-pad);
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info .section-title { color: var(--brown-dark); }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon-wrap {
+      width: 2.75rem;
+      height: 2.75rem;
+      background: var(--gold-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(212,160,23,0.4);
+    }
+
+    .contact-item-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.975rem;
+      color: var(--brown-dark);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .contact-item-value a { transition: color var(--transition); }
+    .contact-item-value a:hover { color: var(--brown); }
+
+    /* Hours table */
+    .hours-table {
+      margin-top: 2.5rem;
+      background: var(--gold-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      border: 1px solid rgba(212,160,23,0.3);
+    }
+
+    .hours-table-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 1rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(212,160,23,0.35);
+      font-size: 0.9rem;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-day { color: var(--gray); }
+    .hours-time { color: var(--brown-dark); font-weight: 600; }
+    .hours-closed { color: rgba(122,107,94,0.5); font-style: italic; }
+
+    /* Reservation card */
+    .booking-card {
+      background: linear-gradient(145deg, var(--brown) 0%, var(--brown-darker, #1a0e09) 100%);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .booking-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--white);
+      font-style: italic;
+      margin-bottom: 0.75rem;
+    }
+
+    .booking-card-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(212,160,23,0.15);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: rgba(212,160,23,0.5);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .form-select option { background: var(--brown); color: var(--white); }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border: none;
+      padding: 1rem;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 20px rgba(212,160,23,0.35);
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,160,23,0.45);
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    #footer {
+      background: var(--brown-deeper);
+      padding-block: 3rem 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-nav a {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      transition: color var(--transition);
+    }
+
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-divider {
+      width: 4rem;
+      height: 1px;
+      background: rgba(212,160,23,0.2);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .booking-card { position: static; }
+
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+    }
+
+    @media (max-width: 580px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav id="nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-icon">✦</span>
+          Bella Vista
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#menu">Küche</a></li>
+          <li><a href="#why">Besonderes</a></li>
+          <li><a href="#contact" class="nav-cta">Tisch reservieren</a></li>
+        </ul>
+        <button class="nav-burger" aria-label="Menü öffnen" onclick="openMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-label="Mobilnavigation">
+    <button class="nav-mobile-close" onclick="closeMenu()" aria-label="Menü schließen">&times;</button>
+    <a href="#about" onclick="closeMenu()">Über uns</a>
+    <a href="#menu" onclick="closeMenu()">Küche</a>
+    <a href="#why" onclick="closeMenu()">Besonderes</a>
+    <a href="#contact" onclick="closeMenu()">Reservierung</a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero" aria-label="Willkommen">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Ristorante Italiano · Dortmund</p>
+          <h1 class="hero-title">
+            La cucina italiana,<br>
+            <em>con amore.</em>
+          </h1>
+          <p class="hero-desc">
+            Seit 1998 bringt Familie Rossi die Seele Italiens nach Dortmund.
+            Hausgemachte Pasta, saisonale Spezialitäten und eine
+            große Weinauswahl – herzlich willkommen.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              Tisch reservieren
+            </a>
+            <a href="#menu" class="btn-secondary">
+              Unsere Küche entdecken
+              <span class="btn-secondary-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <span class="hero-card-badge">✦ Ristorante Bella Vista</span>
+            <h2 class="hero-card-title">Ihre Nacht<br>in Bella Italia</h2>
+            <div class="hero-hours">
+              <div class="hero-hour-row">
+                <span class="hero-hour-day">Di – So</span>
+                <span class="hero-hour-time">17:00 – 23:00 Uhr</span>
+              </div>
+              <div class="hero-hour-row">
+                <span class="hero-hour-day">Montag</span>
+                <span class="hero-hour-day">Ruhetag</span>
+              </div>
+            </div>
+            <a href="tel:+4923155534567" class="hero-card-phone">
+              📞 +49 231 555 3456
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" aria-label="Über uns">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-visual">
+          <div class="about-blob">
+            <div class="about-blob-inner">
+              <span class="about-blob-icon">🍝</span>
+            </div>
+          </div>
+          <div class="about-stat-badge">
+            <span class="stat-icon">🍷</span>
+            <div>
+              <div class="stat-num">28+</div>
+              <div class="stat-label">Jahre Leidenschaft</div>
+            </div>
+          </div>
+          <div class="about-stat-badge">
+            <span class="stat-icon">👨‍🍳</span>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Hausgemacht</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="divider">
+            <span></span>
+            <span class="divider-label">Über uns</span>
+            <span></span>
+          </div>
+          <h2 class="section-title">
+            Eine Familie,<br>
+            eine Leidenschaft.
+          </h2>
+          <p class="section-sub">
+            Was 1998 als Traum von Salvatore und Maria Rossi begann,
+            ist heute ein Stück Italien mitten in Dortmund. Jedes Gericht
+            erzählt eine Geschichte – gekocht mit Herzblut und den
+            Rezepten, die von Generation zu Generation weitergegeben werden.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <span class="about-feature-icon">🍝</span>
+              <span class="about-feature-text">Hausgemachte Pasta täglich frisch</span>
+            </div>
+            <div class="about-feature">
+              <span class="about-feature-icon">🌿</span>
+              <span class="about-feature-text">Saisonale Zutaten</span>
+            </div>
+            <div class="about-feature">
+              <span class="about-feature-icon">🏡</span>
+              <span class="about-feature-text">Familiär &amp; herzlich</span>
+            </div>
+            <div class="about-feature">
+              <span class="about-feature-icon">🍷</span>
+              <span class="about-feature-text">Kuratierte Weinauswahl</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENU ══ -->
+  <section id="menu" aria-label="Unsere Küche">
+    <div class="container">
+      <div class="menu-header">
+        <div class="divider">
+          <span></span>
+          <span class="divider-label">Küche &amp; Angebote</span>
+          <span></span>
+        </div>
+        <h2 class="section-title">Was uns ausmacht</h2>
+        <p class="section-sub">
+          Von hausgemachter Pasta bis zu Spezialitäten der Saison –
+          bei uns finden Sie die ganze Vielfalt der italienischen Küche.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-card featured">
+          <span class="featured-badge">✦ Spezialität</span>
+          <span class="menu-icon">🍝</span>
+          <h3 class="menu-name">Hausgemachte Pasta</h3>
+          <p class="menu-desc">
+            Täglich frisch nach Familienrezept geknetet und geformt –
+            Tagliatelle, Ravioli, Pappardelle. Der unverwechselbare
+            Herzschlag unserer Küche.
+          </p>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-icon">🌱</span>
+          <h3 class="menu-name">Saisonale Spezialitäten</h3>
+          <p class="menu-desc">
+            Unsere Karte wechselt mit den Jahreszeiten. Frische regionale
+            Zutaten treffen auf authentische Aromen aus ganz Italien.
+          </p>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-icon">🍷</span>
+          <h3 class="menu-name">Große Weinauswahl</h3>
+          <p class="menu-desc">
+            Von Barolo bis Primitivo – unsere Weinkarte umfasst handverlesene
+            Tropfen aus allen Weinregionen Italiens, ideal zum Essen.
+          </p>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-icon">☀️</span>
+          <h3 class="menu-name">Außenterrasse</h3>
+          <p class="menu-desc">
+            Genießen Sie Ihr Abendessen unter freiem Himmel auf unserer
+            Terrasse mit 40 Plätzen – das perfekte Flair für warme Nächte.
+          </p>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-icon">🎉</span>
+          <h3 class="menu-name">Private Feiern</h3>
+          <p class="menu-desc">
+            Geburtstage, Jubiläen, Familienfeste – wir richten exklusive
+            Abende für bis zu 60 Personen aus. Ganz nach Ihren Wünschen.
+          </p>
+        </div>
+
+        <div class="menu-card" style="background: var(--gold-light); border-color: rgba(212,160,23,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1rem;">
+          <span style="font-size: 2rem;">📞</span>
+          <h3 class="menu-name" style="margin-bottom: 0.5rem;">Tisch reservieren</h3>
+          <p class="menu-desc" style="margin-bottom: 1rem;">Sichern Sie sich Ihren Platz – wir freuen uns auf Sie!</p>
+          <a href="tel:+4923155534567" class="btn-primary" style="font-size: 0.85rem; padding: 0.7rem 1.5rem;">
+            Jetzt anrufen
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHY ══ -->
+  <section id="why" aria-label="Warum Bella Vista">
+    <div class="container why-inner">
+      <div class="why-header">
+        <div class="divider">
+          <span></span>
+          <span class="divider-label">Warum wir</span>
+          <span></span>
+        </div>
+        <h2 class="section-title">Mehr als ein Restaurant –<br>ein Zuhause.</h2>
+        <p class="section-sub">
+          Was uns seit 1998 antreibt: echte Gastfreundschaft,
+          Qualität ohne Kompromisse und die Magie der italienischen Küche.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">👨‍👩‍👧‍👦</div>
+          <h3 class="why-title">Familie Rossi</h3>
+          <p class="why-text">Seit 1998 in Familienhand – Wärme, Tradition und persönliche Gastfreundschaft bei jedem Besuch.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🍝</div>
+          <h3 class="why-title">Frisch &amp; Hausgemacht</h3>
+          <p class="why-text">Pasta, Saucen, Desserts – alles täglich von Hand zubereitet. Kein Kompromiss bei der Qualität.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🍷</div>
+          <h3 class="why-title">Passion für Wein</h3>
+          <p class="why-text">Unsere kuratierte Weinauswahl begleitet jedes Gericht perfekt – von leichten Weißweinen bis zu kraftvollen Roten.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">✦</div>
+          <h3 class="why-title">Elegantes Ambiente</h3>
+          <p class="why-text">Warm, stilvoll, einladend – das Bella Vista ist der ideale Rahmen für jeden Anlass.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" aria-label="Kontakt &amp; Reservierung">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <div class="divider">
+            <span></span>
+            <span class="divider-label">Kontakt</span>
+            <span></span>
+          </div>
+          <h2 class="section-title">Besuchen Sie<br>uns in Dortmund.</h2>
+          <p class="section-sub">
+            Wir freuen uns auf Sie! Reservieren Sie telefonisch, per E-Mail
+            oder direkt über unser Formular.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon-wrap">📍</div>
+              <div>
+                <div class="contact-item-label">Adresse</div>
+                <div class="contact-item-value">
+                  Hansastraße 24<br>44137 Dortmund
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">📞</div>
+              <div>
+                <div class="contact-item-label">Telefon</div>
+                <div class="contact-item-value">
+                  <a href="tel:+4923155534567">+49 231 555 3456</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">✉️</div>
+              <div>
+                <div class="contact-item-label">E-Mail</div>
+                <div class="contact-item-value">
+                  <a href="mailto:reservierung@bella-vista-do.de">reservierung@bella-vista-do.de</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-table">
+            <div class="hours-table-title">Öffnungszeiten</div>
+            <div class="hours-row">
+              <span class="hours-day">Montag</span>
+              <span class="hours-closed">Ruhetag</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Di – So</span>
+              <span class="hours-time">17:00 – 23:00 Uhr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservation form -->
+        <div class="booking-card">
+          <h2 class="booking-card-title">Tisch reservieren</h2>
+          <p class="booking-card-sub">
+            Füllen Sie das Formular aus – wir bestätigen Ihre Reservierung schnellstmöglich.
+          </p>
+
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="name">Ihr Name</label>
+              <input class="form-input" id="name" type="text" placeholder="Giovanni Müller" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">E-Mail-Adresse</label>
+              <input class="form-input" id="email" type="email" placeholder="giovanni@beispiel.de" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Telefon</label>
+              <input class="form-input" id="phone" type="tel" placeholder="+49 231 …" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="persons">Anzahl Personen</label>
+              <select class="form-select" id="persons" required>
+                <option value="" disabled selected>Personenzahl wählen …</option>
+                <option>1 Person</option>
+                <option>2 Personen</option>
+                <option>3 Personen</option>
+                <option>4 Personen</option>
+                <option>5–8 Personen</option>
+                <option>9–20 Personen</option>
+                <option>Private Feier (bis 60 Personen)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Wunschdatum &amp; Anmerkungen</label>
+              <textarea class="form-textarea" id="message" placeholder="z.B. Freitag, 20. Juni · Fensterplatz · Geburtstag …"></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              Reservierung anfragen ✦
+            </button>
+          </form>
+
+          <div id="successMsg" style="display:none; margin-top:1.5rem; padding:1rem; background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); border-radius:var(--radius); color:var(--gold); font-size:0.9rem; text-align:center;">
+            ✦ Grazie! Wir bestätigen Ihre Reservierung in Kürze.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span>✦</span> Ristorante <span>Bella Vista</span>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#menu">Küche</a></li>
+          <li><a href="#why">Besonderes</a></li>
+          <li><a href="#contact">Reservierung</a></li>
+        </ul>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">
+          © 2026 Ristorante Bella Vista · Hansastraße 24, 44137 Dortmund ·
+          <a href="tel:+4923155534567" style="color:rgba(255,255,255,0.3); transition:color 0.3s;" onmouseover="this.style.color='#d4a017'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">+49 231 555 3456</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Nav scroll effect ── */
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ── Mobile menu ── */
+    function openMenu() {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ── Form submit ── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      e.target.style.display = 'none';
+    }
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.menu-card, .why-card, .about-feature, .contact-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.style.opacity = '1';
+          el.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
